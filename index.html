@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maqueteador RC2 — Nuevas Sugerencias MCP (1080×1350)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="vendor/mp4-muxer.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="badge-dot"></span>
+      <h1 class="doc-title">Nuevas Sugerencias MCP</h1>
+      <span class="doc-meta">1080 × 1350 px</span>
+    </div>
+    <div class="topbar-controls">
+      <button id="btn-upload-excel" class="btn-secondary" title="Subir Excel (.xlsx, .xls, .csv) para actualizar precios">
+        Cargar Excel
+      </button>
+      <input type="file" id="input-excel" accept=".xlsx,.xls,.csv" class="hidden" />
+      <button id="btn-move-mode" class="btn-secondary" title="Activar modo para mover ítems, precios y rectángulos">
+        Mover cajas
+      </button>
+      <div id="move-actions" class="move-actions hidden">
+        <button id="btn-save-pos" class="btn-success">Guardar</button>
+        <button id="btn-cancel-pos" class="btn-secondary">Cancelar</button>
+      </div>
+      <div class="zoom-group" role="group" aria-label="Control de zoom">
+        <button class="btn-zoom active" data-zoom="fit">Ajustar</button>
+        <button class="btn-zoom" data-zoom="0.5">50%</button>
+        <button class="btn-zoom" data-zoom="0.75">75%</button>
+        <button class="btn-zoom" data-zoom="1">100%</button>
+      </div>
+      <button id="btn-export" class="btn-primary">Exportar PNG</button>
+      <button id="btn-export-video" class="btn-video" title="Exportar video animado de 10 segundos (1080×1350)">
+        Exportar Video (10s)
+      </button>
+    </div>
+  </header>
+
+  <nav class="groups-bar" aria-label="Grupos de capas">
+    <span class="groups-label">Grupos:</span>
+    <div class="groups-list" id="groups-list">
+      <button class="btn-group" data-group="cerdo">
+        <span class="group-eye"></span>
+        Cerdo
+      </button>
+      <button class="btn-group" data-group="pollo">
+        <span class="group-eye"></span>
+        Pollo
+      </button>
+      <button class="btn-group" data-group="falda-espinazo-osobuco">
+        <span class="group-eye"></span>
+        Falda · Espinazo · Osobuco
+      </button>
+      <button class="btn-group" data-group="paleta-roast-beef">
+        <span class="group-eye"></span>
+        Paleta · Roast Beef · Tortuguita · Palomita
+      </button>
+      <button class="btn-group" data-group="bola-cuadrada-bifes">
+        <span class="group-eye"></span>
+        Bola Cuadrada · Bifes · Carne
+      </button>
+    </div>
+  </nav>
+
+  <main class="workspace" id="workspace">
+    <div class="canvas-wrapper" id="canvas-wrapper">
+      <div class="artboard" id="artboard">
+        <!-- Plantilla base SIEMPRE visible: fondo naranja + encabezado + pie -->
+        <img
+          src="assets/template-base.png"
+          alt="Plantilla base Nuevas Sugerencias MCP (1080x1350)"
+          class="artboard-base"
+          id="artboard-base"
+          draggable="false"
+        />
+
+        <!-- Banners que aparecen cuando hay un grupo activo -->
+        <div id="group-banners" class="group-banners hidden">
+          <div class="red-banner-text">
+            <div>Abonando solo con <span class="green-pill">efectivo o transferencia.</span></div>
+            <div>No acumulable con descuentos de día miércoles</div>
+          </div>
+          <div class="blue-cta-pill">
+            Comentá la palabra COMPRAR y hacé tu pedido de manera automática
+          </div>
+        </div>
+
+        <!-- Capa del grupo activo: rectángulos de colores + ítems + precios -->
+        <div class="artboard-overlay" id="artboard-overlay"></div>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

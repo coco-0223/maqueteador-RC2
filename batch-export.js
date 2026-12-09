@@ -136,23 +136,24 @@
     if (e.target === modal) closeExportModal();
   });
 
-  // Interceptar Exportar PNG y Exportar Video (10s) para abrir el selector
-  btnExportPng.addEventListener(
+  // Interceptar a nivel document en fase capture para ejecutarse SIEMPRE antes que
+  // los listeners de vacuno.js / mayorista.js / stories.js, sin importar la pestaña activa
+  document.addEventListener(
     "click",
     (e) => {
       if (internalClick) return;
-      e.stopImmediatePropagation();
-      openExportModal("png");
-    },
-    true
-  );
-
-  btnExportVideo.addEventListener(
-    "click",
-    (e) => {
-      if (internalClick) return;
-      e.stopImmediatePropagation();
-      openExportModal("video");
+      const target = e.target;
+      if (target === btnExportPng || (target && target.closest && target.closest("#btn-export"))) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        e.stopPropagation();
+        openExportModal("png");
+      } else if (target === btnExportVideo || (target && target.closest && target.closest("#btn-export-video"))) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        e.stopPropagation();
+        openExportModal("video");
+      }
     },
     true
   );

@@ -111,9 +111,70 @@
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
+  <!-- Modal de Exportación Múltiple -->
+  <div id="export-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="export-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="export-modal-title">Exportar archivos</h2>
+        <button id="btn-close-modal" class="modal-close" aria-label="Cerrar">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <label class="check-master">
+          <input type="checkbox" id="chk-all" />
+          <span><strong>TODOS</strong> (Destacados + Listas)</span>
+        </label>
+
+        <div class="modal-section">
+          <div class="modal-section-head">
+            <label class="check-group-title">
+              <input type="checkbox" id="chk-destacados-all" />
+              <span>Destacados (1080×1350)</span>
+            </label>
+          </div>
+          <div class="modal-grid" id="list-destacados">
+            <label class="check-item"><input type="checkbox" data-kind="destacado" value="cerdo" /> Cerdo</label>
+            <label class="check-item"><input type="checkbox" data-kind="destacado" value="pollo" /> Pollo</label>
+            <label class="check-item"><input type="checkbox" data-kind="destacado" value="falda-espinazo-osobuco" /> Falda · Espinazo · Osobuco</label>
+            <label class="check-item"><input type="checkbox" data-kind="destacado" value="paleta-roast-beef" /> Paleta · Roast Beef · Tortuguita · Palomita</label>
+            <label class="check-item"><input type="checkbox" data-kind="destacado" value="bola-cuadrada-bifes" /> Bola Cuadrada · Bifes · Carne</label>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-head">
+            <label class="check-group-title">
+              <input type="checkbox" id="chk-listas-all" />
+              <span>Listas (1080×1920)</span>
+            </label>
+          </div>
+          <div class="modal-grid" id="list-listas">
+            <label class="check-item"><input type="checkbox" data-kind="lista" value="vacuno" /> Vacuno</label>
+            <label class="check-item"><input type="checkbox" data-kind="lista" value="mayorista" /> Mayorista (Pollo y Cerdo)</label>
+            <label class="check-item"><input type="checkbox" data-kind="lista" value="piezas-enteras" /> Piezas Enteras</label>
+            <label class="check-item"><input type="checkbox" data-kind="lista" value="vacuno-may-b" /> Vacuno May. B</label>
+            <label class="check-item"><input type="checkbox" data-kind="lista" value="pollo-lista" /> Pollo</label>
+            <label class="check-item"><input type="checkbox" data-kind="lista" value="embutidos" /> Embutidos</label>
+            <label class="check-item"><input type="checkbox" data-kind="lista" value="achuras" /> Achuras</label>
+            <label class="check-item"><input type="checkbox" data-kind="lista" value="cerdo-lista" /> Cerdo</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <span id="export-progress" class="export-progress"></span>
+        <div class="modal-footer-btns">
+          <button id="btn-cancel-modal" class="btn-secondary">Cancelar</button>
+          <button id="btn-confirm-export" class="btn-primary">Exportar seleccionados</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script src="app.js"></script>
   <script src="vacuno.js"></script>
   <script src="mayorista.js"></script>
   <script src="stories.js"></script>
+  <script src="batch-export.js"></script>
 </body>
 </html>

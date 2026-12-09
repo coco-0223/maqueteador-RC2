@@ -241,7 +241,14 @@
   }
 
   tplButtons.forEach((btn) => {
-    btn.addEventListener("click", () => switchTemplate(btn.dataset.tpl));
+    btn.addEventListener("click", () => {
+      const tpl = btn.dataset.tpl;
+      if (tpl === "vacuno" || tpl === "destacados") {
+        switchTemplate(tpl);
+      } else {
+        currentTemplate = tpl;
+      }
+    });
   });
 
   document.querySelectorAll(".btn-zoom").forEach((btn) => {
@@ -305,6 +312,9 @@
       showToast(`Vacuno: ${updated}/${total} precios actualizados. Sin encontrar: ${missing.slice(0, 5).join(", ")}${missing.length > 5 ? "..." : ""}.`, true);
     }
   }
+
+  window.__excelHandlers = window.__excelHandlers || [];
+  window.__excelHandlers.push((rows2D) => applyVacunoExcel(rows2D));
 
   inputExcelEl.addEventListener("change", (e) => {
     if (currentTemplate !== "vacuno") return;

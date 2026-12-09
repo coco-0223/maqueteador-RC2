@@ -172,11 +172,9 @@
     });
   }
 
-  // Interceptar clics en los botones de plantilla para manejar "mayorista"
   tplButtons.forEach((btn) => {
-    btn.addEventListener("click", (e) => {
+    btn.addEventListener("click", () => {
       if (btn.dataset.tpl === "mayorista") {
-        e.stopImmediatePropagation();
         isActive = true;
         tplButtons.forEach((b) => b.classList.toggle("active", b.dataset.tpl === "mayorista"));
         docTitleEl.textContent = "Lista Mayorista — Pollo y Cerdo";
@@ -192,7 +190,7 @@
       } else {
         isActive = false;
       }
-    }, true);
+    });
   });
 
   document.querySelectorAll(".btn-zoom").forEach((btn) => {
@@ -304,6 +302,9 @@
     if (isActive) renderMayoristaView();
     showToast(`Mayorista: se actualizaron ${updated} ítems desde las columnas AP/AQ del Excel.`);
   }
+
+  window.__excelHandlers = window.__excelHandlers || [];
+  window.__excelHandlers.push((rows2D) => applyMayoristaExcel(rows2D));
 
   inputExcelEl.addEventListener("change", (e) => {
     if (!isActive) return;

@@ -305,12 +305,10 @@
     });
   }
 
-  // Interceptar clics en los botones de plantilla para nuestras 6 pestañas
   tplButtons.forEach((btn) => {
-    btn.addEventListener("click", (e) => {
+    btn.addEventListener("click", () => {
       const tpl = btn.dataset.tpl;
       if (STORIES_CONFIG[tpl]) {
-        e.stopImmediatePropagation();
         activeSlug = tpl;
         tplButtons.forEach((b) => b.classList.toggle("active", b.dataset.tpl === tpl));
         docTitleEl.textContent = STORIES_CONFIG[tpl].title;
@@ -326,7 +324,7 @@
       } else {
         activeSlug = null;
       }
-    }, true);
+    });
   });
 
   document.querySelectorAll(".btn-zoom").forEach((btn) => {
@@ -411,6 +409,11 @@
     if (activeSlug === slug) renderStoryView(slug);
     showToast(`${cfg.title}: se actualizaron ${updated} de ${priceFields.length} precios desde el Excel.`);
   }
+
+  window.__excelHandlers = window.__excelHandlers || [];
+  window.__excelHandlers.push((rows2D) => {
+    Object.keys(STORIES_CONFIG).forEach((slug) => applyStoryExcel(slug, rows2D));
+  });
 
   inputExcelEl.addEventListener("change", (e) => {
     if (!activeSlug) return;

@@ -5,6 +5,32 @@
   const btnCancelModal = document.getElementById("btn-cancel-modal");
   const btnConfirmExport = document.getElementById("btn-confirm-export");
   const exportProgress = document.getElementById("export-progress");
+  const exportReadyActions = document.getElementById("export-ready-actions");
+  const btnShareIos = document.getElementById("btn-share-ios");
+  const btnDownloadZip = document.getElementById("btn-download-zip");
+
+  const isMobileDevice = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+  let capturedFiles = []; // [{ filename, blob }]
+  let capturingAnchors = false;
+
+  // Interceptar descargas <a download> durante el render para poder compartir en iOS o empaquetar en ZIP
+  const nativeAnchorClick = HTMLAnchorElement.prototype.click;
+  HTMLAnchorElement.prototype.click = function (...args) {
+    if (capturingAnchors && this.download && this.href) {
+      const filename = this.download;
+      const href = this.href;
+      const p = fetch(href)
+        .then((r) => r.blob())
+        .then((blob) => {
+          capturedFiles.push({ filename, blob });
+        })
+        .catch(() => {});
+      window.__pendingCaptures = window.__pendingCaptures || [];
+      window.__pendingCaptures.push(p);
+      return;
+    }
+    return nativeAnchorClick.apply(this, args);
+  };
 
   const chkAll = document.getElementById("chk-all");
   const chkDestAll = document.getElementById("chk-destacados-all");
@@ -126,6 +152,8 @@
         ? "Exportar Videos MP4 (10s) — Elegí cuáles"
         : "Exportar Imágenes PNG — Elegí cuáles";
     exportProgress.textContent = "";
+    capturedFiles = [];
+    if (exportReadyActions) exportReadyActions.classList.add("hidden");
 
     // Pre-tildar la pestaña/grupo que estás viendo actualmente
     allItemCheckboxes.forEach((c) => (c.checked = false));
@@ -211,6 +239,65 @@
     }
   }
 
+  if (btnShareIos) {
+    btnShareIos.addEventListener("click", async () => {
+      if (capturedFiles.length === 0) return;
+      const files = capturedFiles.map(
+        (f) =>
+          new File([f.blob], f.filename, {
+            type: f.blob.type || (f.filename.endsWith(".mp4") ? "video/mp4" : "image/png"),
+          })
+      );
+      if (navigator.canShare && navigator.canShare({ files })) {
+        try {
+          await navigator.share({
+            files,
+            title: "Maqueteador RC2",
+          });
+          showToast("¡Compartido / guardado!");
+        } catch (err) {
+          if (err && err.name !== "AbortError") {
+            showToast("No se pudo abrir Compartir. Probá con Descargar ZIP.", true);
+          }
+        }
+      } else {
+        showToast("Tu navegador no soporta compartir archivos directos. Usá Descargar ZIP.", true);
+      }
+    });
+  }
+
+  if (btnDownloadZip) {
+    btnDownloadZip.addEventListener("click", async () => {
+      if (capturedFiles.length === 0) return;
+      if (typeof JSZip === "undefined") {
+        showToast("No se cargó JSZip.", true);
+        return;
+      }
+      const orig = btnDownloadZip.textContent;
+      btnDownloadZip.disabled = true;
+      btnDownloadZip.textContent = "Armando ZIP...";
+      try {
+        const zip = new JSZip();
+        capturedFiles.forEach((f) => {
+          zip.file(f.filename, f.blob);
+        });
+        const zipBlob = await zip.generateAsync({ type: "blob" });
+        const url = URL.createObjectURL(zipBlob);
+        const a = document.createElement("a");
+        a.download = `Maqueteador-RC2-${exportMode === "video" ? "videos" : "imagenes"}.zip`;
+        a.href = url;
+        nativeAnchorClick.call(a);
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+        showToast(`ZIP descargado con ${capturedFiles.length} archivo(s).`);
+      } catch (_) {
+        showToast("Error al crear el archivo ZIP.", true);
+      } finally {
+        btnDownloadZip.disabled = false;
+        btnDownloadZip.textContent = orig;
+      }
+    });
+  }
+
   btnConfirmExport.addEventListener("click", async () => {
     const selected = allItemCheckboxes
       .filter((c) => c.checked)
@@ -223,11 +310,18 @@
     if (selected.length === 0) return;
 
     isBatchRunning = true;
+    capturedFiles = [];
+    window.__pendingCaptures = [];
+    if (exportReadyActions) exportReadyActions.classList.add("hidden");
     btnConfirmExport.disabled = true;
     btnCancelModal.disabled = true;
     btnCloseModal.disabled = true;
 
     const targetBtn = exportMode === "video" ? btnExportVideo : btnExportPng;
+    // En mobile (iOS/Android) o cuando son varios archivos, capturamos los blobs
+    // para ofrecer Compartir directo a Fotos (iOS) y/o Descargar en un solo ZIP
+    const shouldCapture = isMobileDevice || selected.length > 1;
+    capturingAnchors = shouldCapture;
 
     try {
       for (let i = 0; i < selected.length; i++) {
@@ -242,18 +336,34 @@
 
         if (exportMode === "video") {
           await waitUntilVideoDone();
-          await sleep(400);
+          await sleep(250);
         } else {
-          // Pequeña pausa para que el navegador no bloquee descargas múltiples
-          await sleep(450);
+          await sleep(shouldCapture ? 180 : 450);
         }
       }
 
-      exportProgress.textContent = `¡Listo! Se exportaron ${selected.length} archivos.`;
-      await sleep(700);
-      isBatchRunning = false;
-      modal.classList.add("hidden");
+      if (shouldCapture) {
+        await Promise.all(window.__pendingCaptures || []);
+        capturingAnchors = false;
+
+        exportProgress.textContent = `¡Listo! ${capturedFiles.length} archivo(s) generado(s). Elegí cómo guardarlos:`;
+        if (exportReadyActions) {
+          exportReadyActions.classList.remove("hidden");
+          // En escritorio sin Web Share de archivos, ocultar el botón de Compartir iOS
+          const testFiles = capturedFiles.length
+            ? [new File([capturedFiles[0].blob], capturedFiles[0].filename, { type: capturedFiles[0].blob.type || "image/png" })]
+            : [];
+          const canShareFiles = Boolean(navigator.canShare && testFiles.length && navigator.canShare({ files: testFiles }));
+          if (btnShareIos) btnShareIos.classList.toggle("hidden", !canShareFiles);
+        }
+      } else {
+        exportProgress.textContent = `¡Listo! Se exportó ${selected.length} archivo.`;
+        await sleep(700);
+        isBatchRunning = false;
+        modal.classList.add("hidden");
+      }
     } finally {
+      capturingAnchors = false;
       isBatchRunning = false;
       internalClick = false;
       btnCancelModal.disabled = false;

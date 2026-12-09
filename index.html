@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="styles.css" />
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script src="vendor/mp4-muxer.js"></script>
+  <script src="vendor/jszip.min.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -162,6 +163,11 @@
             <label class="check-item"><input type="checkbox" data-kind="lista" value="cerdo-lista" /> Cerdo</label>
           </div>
         </div>
+      </div>
+
+      <div id="export-ready-actions" class="export-ready-actions hidden">
+        <button id="btn-share-ios" class="btn-success">Guardar en Fotos / Compartir</button>
+        <button id="btn-download-zip" class="btn-primary">Descargar ZIP</button>
       </div>
 
       <div class="modal-footer">

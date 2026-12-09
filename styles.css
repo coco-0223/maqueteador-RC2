@@ -781,3 +781,130 @@ body {
   align-items: center;
   gap: 8px;
 }
+
+/* --- Menú hamburguesa y diseño responsive para mobile (vertical y horizontal) --- */
+.btn-hamburger {
+  display: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  width: 38px;
+  height: 36px;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 1120px) {
+  .btn-hamburger {
+    display: inline-flex;
+  }
+
+  .topbar {
+    position: relative;
+    height: auto;
+    min-height: 54px;
+    padding: 8px 12px;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+
+  .topbar-left {
+    min-width: 0;
+    flex: 1;
+    gap: 8px;
+  }
+
+  .badge-dot,
+  .doc-meta {
+    display: none;
+  }
+
+  .doc-title {
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Exportar PNG y Video SIEMPRE visibles en la barra superior */
+  .topbar-controls {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .topbar-controls .btn-primary,
+  .topbar-controls .btn-video {
+    padding: 7px 10px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  /* Ocultar pestañas, Excel, Mover y Zoom en la barra y mostrarlos en el menú desplegable */
+  .template-switcher,
+  #btn-upload-excel,
+  #btn-move-mode,
+  .zoom-group {
+    display: none;
+  }
+
+  body.mobile-menu-open .topbar {
+    flex-wrap: wrap;
+  }
+
+  body.mobile-menu-open .template-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    order: 10;
+    margin: 8px 0 4px 0;
+    padding: 8px;
+    gap: 6px;
+    background: #121316;
+    border-radius: 10px;
+  }
+
+  body.mobile-menu-open .btn-tpl {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  body.mobile-menu-open .topbar-controls {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    padding-top: 6px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  body.mobile-menu-open #btn-upload-excel,
+  body.mobile-menu-open #btn-move-mode {
+    display: inline-flex;
+  }
+
+  body.mobile-menu-open .zoom-group {
+    display: inline-flex;
+  }
+
+  /* En Destacados, grupos en una sola fila deslizable horizontalmente */
+  .groups-bar {
+    padding: 8px 12px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .groups-list {
+    flex-wrap: nowrap;
+  }
+
+  .workspace {
+    padding: 12px;
+  }
+}

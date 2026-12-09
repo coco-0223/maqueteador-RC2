@@ -16,6 +16,29 @@
   const btnExportPng = document.getElementById("btn-export");
   const btnExportVideo = document.getElementById("btn-export-video");
   const inputExcel = document.getElementById("input-excel");
+  const btnMobileMenu = document.getElementById("btn-mobile-menu");
+
+  // Menú hamburguesa para mobile (vertical y horizontal)
+  if (btnMobileMenu) {
+    btnMobileMenu.addEventListener("click", () => {
+      const open = document.body.classList.toggle("mobile-menu-open");
+      btnMobileMenu.setAttribute("aria-expanded", String(open));
+      btnMobileMenu.textContent = open ? "✕" : "☰";
+      window.dispatchEvent(new Event("resize"));
+    });
+
+    // Cerrar menú automáticamente al elegir una plantilla en mobile
+    document.querySelectorAll(".btn-tpl").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (document.body.classList.contains("mobile-menu-open")) {
+          document.body.classList.remove("mobile-menu-open");
+          btnMobileMenu.setAttribute("aria-expanded", "false");
+          btnMobileMenu.textContent = "☰";
+          setTimeout(() => window.dispatchEvent(new Event("resize")), 50);
+        }
+      });
+    });
+  }
 
   // Unificar Carga de Excel: al subir el archivo actualiza TODAS las plantillas a la vez
   if (inputExcel) {

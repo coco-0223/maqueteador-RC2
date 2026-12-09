@@ -74,6 +74,37 @@ body {
   border-radius: 6px;
 }
 
+.template-switcher {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 3px;
+  gap: 2px;
+  margin-left: 6px;
+}
+
+.btn-tpl {
+  background: transparent;
+  color: var(--text-muted);
+  border: none;
+  padding: 5px 11px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.btn-tpl:hover {
+  color: var(--text-primary);
+}
+
+.btn-tpl.active {
+  background: var(--accent);
+  color: #ffffff;
+}
+
 .topbar-controls {
   display: flex;
   align-items: center;
@@ -513,4 +544,92 @@ body {
 
 .toast.toast-warn {
   border-left-color: var(--accent);
+}
+
+/* --- Estilos para plantillas de Lista de Precios (1080x1920) --- */
+.artboard.story-mode {
+  width: 1080px;
+  height: 1920px;
+  background: #0d1b3e;
+}
+
+.story-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.story-field {
+  position: absolute;
+  z-index: 5;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+  outline: none;
+  cursor: text;
+  border-radius: 6px;
+  padding: 2px 6px;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+}
+
+.story-field:hover {
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.6);
+}
+
+.story-field:focus {
+  background: rgba(0, 0, 0, 0.4);
+  box-shadow: 0 0 0 2px #ffffff;
+}
+
+.story-item {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.story-price {
+  justify-content: center;
+  text-align: center;
+}
+
+.story-cta {
+  position: absolute;
+  left: 90px;
+  top: 1620px;
+  width: 900px;
+  height: 105px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 800;
+  font-size: 33px;
+  line-height: 1.25;
+  color: #ffffff;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
+  transform-origin: center center;
+  animation: pulse-story-cta 1.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pulse-story-cta {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.12);
+  }
 }

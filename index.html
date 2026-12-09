@@ -15,8 +15,12 @@
   <header class="topbar">
     <div class="topbar-left">
       <span class="badge-dot"></span>
-      <h1 class="doc-title">Nuevas Sugerencias MCP</h1>
-      <span class="doc-meta">1080 × 1350 px</span>
+      <h1 class="doc-title" id="doc-title">Nuevas Sugerencias MCP</h1>
+      <span class="doc-meta" id="doc-meta">1080 × 1350 px</span>
+      <div class="template-switcher" role="tablist" aria-label="Plantillas">
+        <button class="btn-tpl active" data-tpl="destacados">Destacados</button>
+        <button class="btn-tpl" data-tpl="vacuno">Vacuno</button>
+      </div>
     </div>
     <div class="topbar-controls">
       <button id="btn-upload-excel" class="btn-secondary" title="Subir Excel (.xlsx, .xls, .csv) para actualizar precios">
@@ -101,5 +105,6 @@
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="app.js"></script>
+  <script src="vacuno.js"></script>
 </body>
 </html>

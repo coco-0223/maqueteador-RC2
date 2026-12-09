@@ -3,57 +3,54 @@
   const STORY_H = 1920;
   const VACUNO_STORAGE_KEY = "maqueteador-rc2-vacuno-v1";
 
-  // 2 columnas exactas de Vacuno MCP.psd (1080x1920)
-  // Top: 485..1437, 17 filas (fila 13 izquierda vacía en el PSD)
-  const ROW_TOP_START = 480;
-  const ROW_STEP = 57.5;
-  const ROW_HEIGHT = 44;
+  // Centros Y exactos medidos píxel a píxel de cada pastilla en assets/vacuno-notext.png
+  const ROW_HEIGHT = 43;
 
   const DEFAULT_VACUNO = {
     left: [
-      { row: 0, item: "Bola de lomo", price: "$ 18.500", match: (t) => t.includes("bola") },
-      { row: 1, item: "Cuadrada", price: "$ 19.000", match: (t) => t === "cuadrada" || (t.includes("cuadrada") && !t.includes("bola")) },
-      { row: 2, item: "Nalga", price: "$ 22.900", match: (t) => t === "nalga" || (t.includes("nalga") && !t.includes("tapa")) },
-      { row: 3, item: "Peceto", price: "$ 24.500", match: (t) => t.includes("peceto") },
-      { row: 4, item: "Tapa de Nalga", price: "$ 17.500", match: (t) => t.includes("tapa") && t.includes("nalga") },
-      { row: 5, item: "Colita de Cuadril", price: "$ 21.500", match: (t) => t.includes("colita") },
-      { row: 6, item: "Cuadril", price: "$ 21.500", match: (t) => t === "cuadril" || (t.includes("cuadril") && !t.includes("colita")) },
-      { row: 7, item: "Asado", price: "$ 20.900", match: (t) => t === "asado" || (t.includes("asado") && !t.includes("tapa")) },
-      { row: 8, item: "Vacio", price: "$ 23.500", match: (t) => t.includes("vacio") },
-      { row: 9, item: "Matambre", price: "$ 18.900", match: (t) => t.includes("matambre") },
-      { row: 10, item: "Bife angosto", price: "$ 17.000", match: (t) => t.includes("angosto") },
-      { row: 11, item: "Bife Ancho", price: "$ 16.400", match: (t) => t.includes("ancho") },
-      { row: 12, item: "Bifes Surtidos", price: "$ 16.400", match: (t) => t.includes("surtido") && !t.includes("2") },
+      { row: 0, cy: 506, item: "Bola de lomo", price: "$ 18.500", match: (t) => t.includes("bola") },
+      { row: 1, cy: 561, item: "Cuadrada", price: "$ 19.000", match: (t) => t === "cuadrada" || (t.includes("cuadrada") && !t.includes("bola")) },
+      { row: 2, cy: 618, item: "Nalga", price: "$ 22.900", match: (t) => t === "nalga" || (t.includes("nalga") && !t.includes("tapa")) },
+      { row: 3, cy: 675, item: "Peceto", price: "$ 24.500", match: (t) => t.includes("peceto") },
+      { row: 4, cy: 732, item: "Tapa de Nalga", price: "$ 17.500", match: (t) => t.includes("tapa") && t.includes("nalga") },
+      { row: 5, cy: 787, item: "Colita de Cuadril", price: "$ 21.500", match: (t) => t.includes("colita") },
+      { row: 6, cy: 844, item: "Cuadril", price: "$ 21.500", match: (t) => t === "cuadril" || (t.includes("cuadril") && !t.includes("colita")) },
+      { row: 7, cy: 901, item: "Asado", price: "$ 20.900", match: (t) => t === "asado" || (t.includes("asado") && !t.includes("tapa")) },
+      { row: 8, cy: 958, item: "Vacio", price: "$ 23.500", match: (t) => t.includes("vacio") },
+      { row: 9, cy: 1016, item: "Matambre", price: "$ 18.900", match: (t) => t.includes("matambre") },
+      { row: 10, cy: 1072, item: "Bife angosto", price: "$ 17.000", match: (t) => t.includes("angosto") },
+      { row: 11, cy: 1134, item: "Bife Ancho", price: "$ 16.400", match: (t) => t.includes("ancho") },
+      { row: 12, cy: 1189, item: "Bifes Surtidos", price: "$ 16.400", match: (t) => t.includes("surtido") && !t.includes("2") },
       // fila 13 vacía en el diseño original
-      { row: 14, item: "Lomo", price: "$ 22.500", match: (t) => t === "lomo" },
-      { row: 15, item: "Paleta", price: "$ 16.400", match: (t) => t.includes("paleta") },
-      { row: 16, item: "Roast Beef", price: "$ 15.400", match: (t) => t.includes("roast") },
+      { row: 14, cy: 1303, item: "Lomo", price: "$ 22.500", match: (t) => t === "lomo" },
+      { row: 15, cy: 1360, item: "Paleta", price: "$ 16.400", match: (t) => t.includes("paleta") },
+      { row: 16, cy: 1416, item: "Roast Beef", price: "$ 15.400", match: (t) => t.includes("roast") },
     ],
     right: [
-      { row: 0, item: "Osobuco", price: "$ 12.000", match: (t) => t === "osobuco" },
-      { row: 1, item: "Osobuco 2kg", price: "$ 19.900", match: (t) => t.includes("osobuco") && t.includes("2") && !t.includes("esp") },
-      { row: 2, item: "Chiquizuela", price: "$ 8.000", match: (t) => t.includes("chiqui") },
-      { row: 3, item: "Espinazo", price: "$ 5.000", match: (t) => t === "espinazo" },
-      { row: 4, item: "Espinazo 2 kg", price: "$ 9.000", match: (t) => t.includes("espinazo") && t.includes("2") },
-      { row: 5, item: "Picada", price: "$ 15.000", match: (t) => t === "picada" },
-      { row: 6, item: "Picada 2kg", price: "$ 22.000", match: (t) => t.includes("picada") && t.includes("2") },
-      { row: 7, item: "Cartilago", price: "$ 2.000", match: (t) => t.includes("cartilago") },
-      { row: 8, item: "Falda", price: "$ 11.500", match: (t) => t === "falda" },
-      { row: 9, item: "Falda 2kg", price: "$ 19.000", match: (t) => t.includes("falda") && t.includes("2") },
-      { row: 10, item: "Tortuguita", price: "$ 16.500", match: (t) => t.includes("tortu") },
-      { row: 11, item: "Palomita", price: "$ 16.500", match: (t) => t.includes("palomita") },
-      { row: 12, item: "Tapa de asado", price: "$ 16.500", match: (t) => t.includes("tapa") && t.includes("asado") },
-      { row: 13, item: "Entraña", price: "$ 23.000", match: (t) => t.includes("entrana") },
-      { row: 14, item: "Arañita", price: "$ 21.500", match: (t) => t.includes("aranita") },
-      { row: 15, item: "Osobuco Esp.", price: "$ 15.000", match: (t) => t.includes("osobuco") && t.includes("esp") && !t.includes("2") },
-      { row: 16, item: "Osobuco Esp. 2kg", price: "$ 28.000", match: (t) => t.includes("osobuco") && t.includes("esp") && t.includes("2") },
+      { row: 0, cy: 504, item: "Osobuco", price: "$ 12.000", match: (t) => t === "osobuco" },
+      { row: 1, cy: 560, item: "Osobuco 2kg", price: "$ 19.900", match: (t) => t.includes("osobuco") && t.includes("2") && !t.includes("esp") },
+      { row: 2, cy: 617, item: "Chiquizuela", price: "$ 8.000", match: (t) => t.includes("chiqui") },
+      { row: 3, cy: 675, item: "Espinazo", price: "$ 5.000", match: (t) => t === "espinazo" },
+      { row: 4, cy: 732, item: "Espinazo 2 kg", price: "$ 9.000", match: (t) => t.includes("espinazo") && t.includes("2") },
+      { row: 5, cy: 788, item: "Picada", price: "$ 15.000", match: (t) => t === "picada" },
+      { row: 6, cy: 845, item: "Picada 2kg", price: "$ 22.000", match: (t) => t.includes("picada") && t.includes("2") },
+      { row: 7, cy: 903, item: "Cartilago", price: "$ 2.000", match: (t) => t.includes("cartilago") },
+      { row: 8, cy: 960, item: "Falda", price: "$ 11.500", match: (t) => t === "falda" },
+      { row: 9, cy: 1016, item: "Falda 2kg", price: "$ 19.000", match: (t) => t.includes("falda") && t.includes("2") },
+      { row: 10, cy: 1074, item: "Tortuguita", price: "$ 16.500", match: (t) => t.includes("tortu") },
+      { row: 11, cy: 1132, item: "Palomita", price: "$ 16.500", match: (t) => t.includes("palomita") },
+      { row: 12, cy: 1188, item: "Tapa de asado", price: "$ 16.500", match: (t) => t.includes("tapa") && t.includes("asado") },
+      { row: 13, cy: 1245, item: "Entraña", price: "$ 23.000", match: (t) => t.includes("entrana") },
+      { row: 14, cy: 1303, item: "Arañita", price: "$ 21.500", match: (t) => t.includes("aranita") },
+      { row: 15, cy: 1360, item: "Osobuco Esp.", price: "$ 15.000", match: (t) => t.includes("osobuco") && t.includes("esp") && !t.includes("2") },
+      { row: 16, cy: 1416, item: "Osobuco Esp. 2kg", price: "$ 28.000", match: (t) => t.includes("osobuco") && t.includes("esp") && t.includes("2") },
     ],
   };
 
   function loadVacunoState() {
     const state = {
-      left: DEFAULT_VACUNO.left.map((r) => ({ row: r.row, item: r.item, price: r.price })),
-      right: DEFAULT_VACUNO.right.map((r) => ({ row: r.row, item: r.item, price: r.price })),
+      left: DEFAULT_VACUNO.left.map((r) => ({ row: r.row, cy: r.cy, item: r.item, price: r.price })),
+      right: DEFAULT_VACUNO.right.map((r) => ({ row: r.row, cy: r.cy, item: r.item, price: r.price })),
     };
     try {
       const saved = localStorage.getItem(VACUNO_STORAGE_KEY);
@@ -129,7 +126,7 @@
 
     // Columna izquierda
     vacunoState.left.forEach((entry, idx) => {
-      const y = ROW_TOP_START + entry.row * ROW_STEP;
+      const y = entry.cy - ROW_HEIGHT / 2;
 
       const itemEl = document.createElement("div");
       itemEl.className = "story-field story-item";
@@ -167,7 +164,7 @@
 
     // Columna derecha
     vacunoState.right.forEach((entry, idx) => {
-      const y = ROW_TOP_START + entry.row * ROW_STEP;
+      const y = entry.cy - ROW_HEIGHT / 2;
 
       const itemEl = document.createElement("div");
       itemEl.className = "story-field story-item";
@@ -349,11 +346,11 @@
 
   function drawVacunoTextColumns(ctx, timeSec) {
     const animate = typeof timeSec === "number";
-    const rowDelay = 0.08; // cascada rápida y fluida para 17 filas
+    const rowDelay = 0.08;
 
     // Columna izquierda
     vacunoState.left.forEach((entry) => {
-      const cy = ROW_TOP_START + entry.row * ROW_STEP + ROW_HEIGHT / 2;
+      const cy = entry.cy;
       const itemT = animate ? timeSec - entry.row * rowDelay : 99;
       const priceT = animate ? timeSec - (1.0 + entry.row * rowDelay) : 99;
 
@@ -363,7 +360,7 @@
 
     // Columna derecha
     vacunoState.right.forEach((entry) => {
-      const cy = ROW_TOP_START + entry.row * ROW_STEP + ROW_HEIGHT / 2;
+      const cy = entry.cy;
       const itemFont = entry.item.length > 14 ? 27 : 31;
       const itemT = animate ? timeSec - entry.row * rowDelay : 99;
       const priceT = animate ? timeSec - (1.0 + entry.row * rowDelay) : 99;
